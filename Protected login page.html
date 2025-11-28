@@ -1,0 +1,153 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Protected Dashboard Simulation</title>
+    <style>
+        /* General Styles */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        /* Layout and Components */
+        .page { width: 100%; max-width: 400px; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); transition: opacity 0.3s ease; }
+        .login-page { background-color: #fff; border-top: 5px solid #007bff; }
+        .dashboard-page { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        
+        /* Input and Buttons */
+        .input-group { margin-bottom: 20px; position: relative; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input[type="text"], input[type="password"] { width: calc(100% - 20px); padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #0056b3; }
+        
+        /* Features */
+        .options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; }
+        .options a { color: #007bff; text-decoration: none; }
+        .options a:hover { text-decoration: underline; }
+        .toggle-password { position: absolute; right: 10px; top: 40px; cursor: pointer; color: #666; font-weight: bold; }
+        
+        /* Messages and Visibility */
+        .message { color: red; margin-top: 10px; text-align: center; }
+        .hidden { display: none !important; opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="dashboard" class="page dashboard-page hidden">
+        <h2>✅ Dashboard Accessed!</h2>
+        <p>You are authenticated. Welcome back, Student!</p>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="login" class="page login-page hidden">
+        <h2>📚 Student Portal Login</h2>
+        
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter student ID" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <span class="toggle-password" onclick="togglePasswordVisibility()">SHOW</span>
+        </div>
+        
+        <div class="options">
+            <div>
+                <input type="checkbox" id="rememberMe">
+                <label for="rememberMe" style="display: inline; font-weight: normal;">Remember Me</label>
+            </div>
+            <a href="#" onclick="alert('A password reset link has been sent to your simulated email.'); return false;">Forgot Password?</a>
+        </div>
+
+        <button onclick="login()">Log In</button>
+        <p class="message" id="login-message"></p>
+    </div>
+
+    <script>
+        // --- 🔑 Authentication and Routing Simulation ---
+        let isAuthenticated = false; // State to track login status
+
+        function checkAuthentication() {
+            const loginPage = document.getElementById('login');
+            const dashboardPage = document.getElementById('dashboard');
+
+            if (isAuthenticated) {
+                // Show Dashboard (Protected)
+                dashboardPage.classList.remove('hidden');
+                loginPage.classList.add('hidden');
+            } else {
+                // Show Login (Redirect)
+                loginPage.classList.remove('hidden');
+                dashboardPage.classList.add('hidden');
+            }
+        }
+
+        // --- Enhanced Login Feature Functions ---
+
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const toggleButton = document.querySelector('.toggle-password');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleButton.textContent = 'HIDE';
+            } else {
+                passwordField.type = 'password';
+                toggleButton.textContent = 'SHOW';
+            }
+        }
+
+        function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const message = document.getElementById('login-message');
+
+            // 1. Feature: Basic Form Validation
+            if (!user || !pass) {
+                message.textContent = 'Please enter both username and password.';
+                return;
+            }
+
+            // 2. Simulated Authentication Check (Valid credentials: 'student'/'123')
+            if (user === 'student' && pass === '123') {
+                // Success
+                isAuthenticated = true; 
+                message.textContent = '';
+                
+                // Optional: Feature: Remember Me Logic
+                const rememberMe = document.getElementById('rememberMe').checked;
+                if (rememberMe) {
+                    console.log('User session remembered (simulated with local storage or cookie).');
+                    // In a real app, you'd set a persistent cookie here.
+                }
+
+                checkAuthentication(); // 'Route' to the dashboard
+            } else {
+                // Failure
+                isAuthenticated = false;
+                message.textContent = 'Invalid credentials. Please try again.';
+            }
+        }
+
+        function logout() {
+            isAuthenticated = false; 
+            checkAuthentication(); // 'Route' back to the login page
+            // Clear fields and messages
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('login-message').textContent = '';
+        }
+
+        // Run the check when the page loads
+        checkAuthentication(); 
+    </script>
+
+</body>
+</html>
